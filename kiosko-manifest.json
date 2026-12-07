@@ -1,0 +1,304 @@
+{
+  "manifest": 1,
+  "id": "comics",
+  "package": "kiosko-plugin-comics",
+  "name": {
+    "en": "Comics",
+    "es": "Cómics",
+    "de": "Comics",
+    "zh-Hans": "漫画",
+    "zh-Hant": "漫畫"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Today’s comic strip, as big as the tile allows, from a bar to a Kindle page: xkcd, Cat and Girl or turnoff.us, whose licences let anyone show them with their author and a link, which stay on the tile. Light lines on dark on a dark theme; as drawn on e-ink. No key, no account.",
+    "es": "La tira cómica del día, tan grande como deja la tesela, de una barra a una página del Kindle: xkcd, Cat and Girl o turnoff.us, cuyas licencias dejan mostrarlas a cualquiera con su autor y un enlace, que se quedan en la tesela. Líneas claras sobre oscuro con un tema oscuro; tal cual en tinta electrónica. Sin clave ni cuenta.",
+    "de": "Der heutige Comicstrip, so groß, wie die Kachel erlaubt, von der Leiste bis zur Kindle-Seite: xkcd, Cat and Girl oder turnoff.us, deren Lizenzen jedem erlauben, sie mit Autor und Link zu zeigen, die auf der Kachel bleiben. Helle Linien auf Dunkel bei dunklem Thema; wie gezeichnet auf E-Ink. Ohne Schlüssel, ohne Konto.",
+    "zh-Hans": "今日漫画，在图块中尽量放大，从长条屏到 Kindle 整页都适用：xkcd、Cat and Girl 或 turnoff.us，其许可证允许任何人在注明作者并附链接的前提下展示，署名会一直留在图块上。深色主题下为深底浅线；电子墨水屏上保持原样。无需密钥或账号。",
+    "zh-Hant": "今日漫畫，在圖塊中盡量放大，從長條螢幕到 Kindle 整頁都適用：xkcd、Cat and Girl 或 turnoff.us，其授權允許任何人在註明作者並附連結的前提下展示，署名會一直留在圖塊上。深色主題下為深底淺線；電子墨水螢幕上保持原樣。無需金鑰或帳號。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-comics#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-comics",
+  "icon": "smile",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "fun"
+  ],
+  "tags": [
+    "comic",
+    "xkcd",
+    "strip",
+    "kindle",
+    "e-ink"
+  ],
+  "permissions": {
+    "network": [
+      "xkcd.com",
+      "imgs.xkcd.com",
+      "catandgirl.com",
+      "turnoff.us"
+    ]
+  },
+  "riskyOptions": [],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "comics/strip",
+      "name": {
+        "en": "Comic strip",
+        "es": "Tira cómica",
+        "de": "Comicstrip",
+        "zh-Hans": "漫画",
+        "zh-Hant": "漫畫"
+      },
+      "description": {
+        "en": "Today’s strip of xkcd, Cat and Girl or turnoff.us, as big as the tile allows, with its author, licence and link. Light on dark on a dark theme; as drawn on e-ink.",
+        "es": "La tira del día de xkcd, Cat and Girl o turnoff.us, tan grande como deja la tesela, con su autor, licencia y enlace. Clara sobre oscuro con un tema oscuro; tal cual en tinta electrónica.",
+        "de": "Der heutige Strip von xkcd, Cat and Girl oder turnoff.us, so groß, wie die Kachel erlaubt, mit Autor, Lizenz und Link. Hell auf Dunkel bei dunklem Thema; wie gezeichnet auf E-Ink.",
+        "zh-Hans": "今日的 xkcd、Cat and Girl 或 turnoff.us 漫画，在图块中尽量放大，并注明作者、许可证和链接。深色主题下显示为深底浅线；电子墨水屏上保持原样。",
+        "zh-Hant": "今日的 xkcd、Cat and Girl 或 turnoff.us 漫畫，在圖塊中盡量放大，並註明作者、授權和連結。深色主題下顯示為深底淺線；電子墨水螢幕上保持原樣。"
+      },
+      "icon": "smile",
+      "category": "fun",
+      "tags": [
+        "comic",
+        "xkcd",
+        "strip",
+        "kindle",
+        "e-ink"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 90
+        },
+        "preferred": {
+          "w": 640,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [],
+      "options": {
+        "default": {
+          "comic": "xkcd",
+          "pick": "latest",
+          "showTitle": true,
+          "showAlt": true,
+          "darkStyle": "auto"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "comic": {
+            "title": "Comic",
+            "description": "Only comics whose licence lets anyone show them, with their author and a link: the credit stays on the tile. Their words are in English, as their authors write them.",
+            "default": "xkcd",
+            "x-ui": {
+              "label": {
+                "en": "Comic",
+                "es": "Cómic",
+                "de": "Comic",
+                "zh-Hans": "漫画",
+                "zh-Hant": "漫畫"
+              },
+              "help": {
+                "en": "Only comics whose licence lets anyone show them, with their author and a link: the credit stays on the tile. Their words are in English, as their authors write them.",
+                "es": "Solo cómics cuya licencia deja mostrarlos a cualquiera, con su autor y un enlace: el crédito se queda en la tesela. Sus textos están en inglés, como los escriben sus autores.",
+                "de": "Nur Comics, deren Lizenz jedem erlaubt, sie mit Autor und Link zu zeigen: die Quellenangabe bleibt auf der Kachel. Ihre Texte sind englisch, wie ihre Autoren sie schreiben.",
+                "zh-Hans": "只收录许可证允许任何人在注明作者并附链接的前提下展示的漫画：署名会一直留在图块上。漫画文字为英文，与作者原文一致。",
+                "zh-Hant": "只收錄授權允許任何人在註明作者並附連結的前提下展示的漫畫：署名會一直留在圖塊上。漫畫文字為英文，與作者原文一致。"
+              },
+              "labels": {
+                "xkcd": {
+                  "en": "xkcd, by Randall Munroe (English)",
+                  "es": "xkcd, de Randall Munroe (en inglés)",
+                  "de": "xkcd von Randall Munroe (Englisch)",
+                  "zh-Hans": "xkcd，Randall Munroe 作（英文）",
+                  "zh-Hant": "xkcd，Randall Munroe 作（英文）"
+                },
+                "catandgirl": {
+                  "en": "Cat and Girl, by Dorothy Gambrell (English)",
+                  "es": "Cat and Girl, de Dorothy Gambrell (en inglés)",
+                  "de": "Cat and Girl von Dorothy Gambrell (Englisch)",
+                  "zh-Hans": "Cat and Girl，Dorothy Gambrell 作（英文）",
+                  "zh-Hant": "Cat and Girl，Dorothy Gambrell 作（英文）"
+                },
+                "turnoff": {
+                  "en": "turnoff.us, by Daniel Stori: programming and Linux (English)",
+                  "es": "turnoff.us, de Daniel Stori: programación y Linux (en inglés)",
+                  "de": "turnoff.us von Daniel Stori: Programmierung und Linux (Englisch)",
+                  "zh-Hans": "turnoff.us，Daniel Stori 作：编程与 Linux（英文）",
+                  "zh-Hant": "turnoff.us，Daniel Stori 作：程式設計與 Linux（英文）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "xkcd",
+              "catandgirl",
+              "turnoff"
+            ]
+          },
+          "pick": {
+            "title": "Which strip",
+            "description": "xkcd’s whole archive; for the others, the last strips of their feed.",
+            "default": "latest",
+            "x-ui": {
+              "label": {
+                "en": "Which strip",
+                "es": "Qué tira",
+                "de": "Welcher Strip",
+                "zh-Hans": "显示哪一则",
+                "zh-Hant": "顯示哪一則"
+              },
+              "help": {
+                "en": "xkcd’s whole archive; for the others, the last strips of their feed.",
+                "es": "Todo el archivo de xkcd; de los demás, las últimas tiras de su canal.",
+                "de": "Bei xkcd das ganze Archiv; bei den anderen die letzten Strips ihres Feeds.",
+                "zh-Hans": "xkcd 可选全部存档；其他漫画为其订阅源中的最近几则。",
+                "zh-Hant": "xkcd 可選全部存檔；其他漫畫為其訂閱源中的最近幾則。"
+              },
+              "labels": {
+                "latest": {
+                  "en": "The newest",
+                  "es": "La más reciente",
+                  "de": "Der neueste",
+                  "zh-Hans": "最新的一则",
+                  "zh-Hant": "最新的一則"
+                },
+                "random": {
+                  "en": "One from the archive, a different one each day",
+                  "es": "Una del archivo, distinta cada día",
+                  "de": "Einer aus dem Archiv, jeden Tag ein anderer",
+                  "zh-Hans": "每天从存档中换一则",
+                  "zh-Hant": "每天從存檔中換一則"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "latest",
+              "random"
+            ]
+          },
+          "showTitle": {
+            "title": "Show the title",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the title",
+                "es": "Mostrar el título",
+                "de": "Titel zeigen",
+                "zh-Hans": "显示标题",
+                "zh-Hant": "顯示標題"
+              }
+            },
+            "type": "boolean"
+          },
+          "showAlt": {
+            "title": "Show xkcd’s title text",
+            "description": "The joke under the joke, beside the strip when the tile has room. A tap shows it big.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show xkcd’s title text",
+                "es": "Mostrar el texto oculto de xkcd",
+                "de": "xkcds Titeltext zeigen",
+                "zh-Hans": "显示 xkcd 的悬停文字",
+                "zh-Hant": "顯示 xkcd 的懸停文字"
+              },
+              "help": {
+                "en": "The joke under the joke, beside the strip when the tile has room. A tap shows it big.",
+                "es": "El chiste debajo del chiste, junto a la tira cuando la tesela tiene sitio. Un toque lo muestra en grande.",
+                "de": "Der Witz unter dem Witz, neben dem Strip, wenn die Kachel Platz hat. Ein Tippen zeigt ihn groß.",
+                "zh-Hans": "笑话背后的笑话：图块有空间时显示在漫画旁边。轻触可放大显示。",
+                "zh-Hant": "笑話背後的笑話：圖塊有空間時顯示在漫畫旁邊。輕觸可放大顯示。"
+              }
+            },
+            "type": "boolean"
+          },
+          "darkStyle": {
+            "title": "On a dark theme",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "On a dark theme",
+                "es": "Con un tema oscuro",
+                "de": "Bei dunklem Thema",
+                "zh-Hans": "深色主题下",
+                "zh-Hant": "深色主題下"
+              },
+              "advanced": true,
+              "labels": {
+                "auto": {
+                  "en": "Light lines on dark, when the strip is black and white",
+                  "es": "Líneas claras sobre oscuro, si la tira es en blanco y negro",
+                  "de": "Helle Linien auf Dunkel, wenn der Strip schwarzweiß ist",
+                  "zh-Hans": "黑白漫画显示为深底浅线",
+                  "zh-Hant": "黑白漫畫顯示為深底淺線"
+                },
+                "invert": {
+                  "en": "Always light lines on dark",
+                  "es": "Siempre líneas claras sobre oscuro",
+                  "de": "Immer helle Linien auf Dunkel",
+                  "zh-Hans": "始终深底浅线",
+                  "zh-Hant": "始終深底淺線"
+                },
+                "original": {
+                  "en": "As drawn, on its white page",
+                  "es": "Como está dibujada, en su página blanca",
+                  "de": "Wie gezeichnet, auf weißem Grund",
+                  "zh-Hans": "保持原样（白底）",
+                  "zh-Hant": "保持原樣（白底）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "invert",
+              "original"
+            ]
+          }
+        }
+      },
+      "screenshot": "docs/strip.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [],
+  "interludes": [],
+  "templates": [],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-comics/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-comics#readme"
+  },
+  "resources": {
+    "memoryMb": 30,
+    "cpu": "low",
+    "note": {
+      "en": "The strip is kept decoded at the size it is shown at; the newest dozen pictures stay in its cache folder.",
+      "es": "La tira se guarda descodificada al tamaño al que se ve; las doce imágenes más recientes quedan en su carpeta de caché.",
+      "de": "Der Strip wird in der angezeigten Größe dekodiert gehalten; die zwölf neuesten Bilder bleiben im Cache-Ordner.",
+      "zh-Hans": "漫画按显示尺寸解码后保存在内存中；最近的十二张图片保留在缓存文件夹里。",
+      "zh-Hant": "漫畫按顯示尺寸解碼後保存在記憶體中；最近的十二張圖片保留在快取資料夾裡。"
+    }
+  }
+}

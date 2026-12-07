@@ -1,0 +1,44 @@
+kiosko-plugin-comics
+Copyright (c) 2026 Loksly. MIT licence (see LICENSE).
+
+The comics
+----------
+The plugin ships no comic: it shows, on the user's own panel, the strips each
+author publishes on their site, with the credit their licences ask for (the
+site and the strip's address, the author's name and the licence) painted on
+the tile at every size. Each licence was read on the comic's own site on
+7 December 2026 before the comic went in:
+
+- xkcd (https://xkcd.com), by Randall Munroe, under the Creative Commons
+  Attribution-NonCommercial 2.5 licence
+  (https://creativecommons.org/licenses/by-nc/2.5/), as
+  https://xkcd.com/license.html says ("you don't need my permission to post
+  these pictures on your website (and hotlinking with <img> is fine); just
+  include a link back"). Read through its JSON interface
+  (https://xkcd.com/info.0.json).
+- Cat and Girl (https://catandgirl.com), by Dorothy Gambrell, under the
+  Creative Commons Attribution-NonCommercial-ShareAlike 2.5 licence
+  (https://creativecommons.org/licenses/by-nc-sa/2.5/), as the foot of every
+  page of its site says. Read through its RSS feed; only the posts filed as
+  comics.
+- turnoff.us (https://turnoff.us), by Daniel Stori, under the Creative
+  Commons Attribution-NonCommercial-ShareAlike 4.0 licence
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/), as its pages say.
+  Read through its RSS feed.
+
+All three are non-commercial: the plugin is free software and sells nothing,
+and the panel is the user's own. On a dark theme a black-and-white strip is
+painted with its colours turned round (light lines on the dark card), an
+adaptation these three licences allow; "As drawn" keeps it as published.
+
+Left out on purpose: GoComics, The Far Side, newspaper syndicates and any
+comic whose licence doesn't let anyone show it, and anything that would mean
+reading a web page rather than the feed or interface its author offers.
+
+Recorded answers
+----------------
+src/fixtures holds the answers of xkcd's JSON interface (strips 1, 2000 and
+3334) and the RSS feeds of Cat and Girl and turnoff.us as they were on
+7 December 2026: titles, links, dates and the addresses of the pictures, under
+the licences above. No picture is kept in the repository. The sample strip of
+the gallery and docs/ (src/demo.ts) was drawn for this plugin.
