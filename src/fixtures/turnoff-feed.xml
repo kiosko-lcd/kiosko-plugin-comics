@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>turnoff.us</title>
+    <description>{turnoff.us} is a webcomic that explores the worlds of programming, operating systems, and tech professional life.</description>
+    <link>http://turnoff.us</link>
+    <atom:link href="http://turnoff.us/feed.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>Thu, 30 Jan 2025 14:31:16 -0600</pubDate>
+    <lastBuildDate>Thu, 30 Jan 2025 14:31:16 -0600</lastBuildDate>
+    <generator>Jekyll v4.2.2</generator>
+    <image>
+  		<link>http://turnoff.us</link>
+  		<title>turnoff.us</title>
+  		<url>https://turnoff.us/image/logo.png</url>
+    </image>
+    
+      <item>
+        <title>git submodules adoption flow</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/gitsubmodule.png" alt="git submodules adoption flow" title="git submodules adoption flow" />
+          ]]>
+        </description>
+        <pubDate>Thu, 30 Jan 2025 11:00:00 -0600</pubDate>
+        <link>http://turnoff.us/geek/git-submodules/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/git-submodules/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>Dev Interviews</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/interviews.png" alt="Dev Interviews" title="Dev Interviews" />
+          ]]>
+        </description>
+        <pubDate>Tue, 14 Jan 2025 14:00:00 -0600</pubDate>
+        <link>http://turnoff.us/geek/dev-interviews/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/dev-interviews/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>Blue Screen of Death</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/bsod.jpeg" alt="Blue Screen of Death" title="Blue Screen of Death" />
+          ]]>
+        </description>
+        <pubDate>Fri, 19 Jul 2024 08:00:00 -0500</pubDate>
+        <link>http://turnoff.us/geek/bsod/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/bsod/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>don&apos;t share a pipe with cut tshirt</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/tshirt-cut.png" alt="don't share a pipe with cut tshirt" title="don't share a pipe with cut tshirt" />
+          ]]>
+        </description>
+        <pubDate>Mon, 22 Apr 2024 06:00:00 -0500</pubDate>
+        <link>http://turnoff.us/geek/dont-share-a-pipe-with-cut-tshirt/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/dont-share-a-pipe-with-cut-tshirt/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>don&apos;t share a pipe with cut</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/linux-cut-command.png" alt="don't share a pipe with cut" title="don't share a pipe with cut" />
+          ]]>
+        </description>
+        <pubDate>Sun, 21 Apr 2024 06:00:00 -0500</pubDate>
+        <link>http://turnoff.us/geek/linux-cut-command/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/linux-cut-command/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>new job</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/new-job.png" alt="new job" title="new job" />
+          ]]>
+        </description>
+        <pubDate>Sat, 20 Apr 2024 06:00:00 -0500</pubDate>
+        <link>http://turnoff.us/geek/new-job/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/new-job/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>wc</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/wc.png" alt="wc" title="wc" />
+          ]]>
+        </description>
+        <pubDate>Wed, 10 Apr 2024 06:00:00 -0500</pubDate>
+        <link>http://turnoff.us/geek/linux-wc/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/linux-wc/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>permission issue</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/permission-issue.png" alt="permission issue" title="permission issue" />
+          ]]>
+        </description>
+        <pubDate>Tue, 09 Apr 2024 10:00:00 -0500</pubDate>
+        <link>http://turnoff.us/geek/permission-issue/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/permission-issue/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>vulnerable code</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/vulnerable-code.jpeg" alt="vulnerable code" title="vulnerable code" />
+          ]]>
+        </description>
+        <pubDate>Mon, 01 Apr 2024 05:30:00 -0500</pubDate>
+        <link>http://turnoff.us/geek/vulnerable-code/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/vulnerable-code/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+      <item>
+        <title>world backup day 2024</title>
+        <description>
+          <![CDATA[
+          <img src="http://turnoff.us/image/en/world-backup-day-2024.png" alt="world backup day 2024" title="world backup day 2024" />
+          ]]>
+        </description>
+        <pubDate>Sun, 31 Mar 2024 12:00:00 -0500</pubDate>
+        <link>http://turnoff.us/geek/world-backup-day-2024/</link>
+        <guid isPermaLink="true">http://turnoff.us/geek/world-backup-day-2024/</guid>
+        
+        
+        <category>geek</category>
+        
+      </item>
+    
+  </channel>
+</rss>
