@@ -8,7 +8,7 @@
 import { defineWidget, isDarkTheme, t, type Box, type Graphics, type Image, type RenderContext, type Theme } from '@kiosko/sdk';
 import { COMIC_IDS, COMICS, type ComicId, type Strip } from './comics.ts';
 import { DEMO_H, DEMO_W, demoStrip, paintDemoStrip } from './demo.ts';
-import { chooseStrip, picture, type StripPick } from './fetch.ts';
+import { chooseStrip, forgetPicture, picture, type StripPick } from './fetch.ts';
 import { L } from './i18n.ts';
 
 export interface StripData {
@@ -119,12 +119,19 @@ export function layoutOf(box: Box, data: Pick<StripData, 'w' | 'h' | 'strip'>, o
   };
 }
 
-/** The credit the licences ask for: where it comes from (with its number), who drew it, the licence. Shorter on a small tile. */
-export function creditLines(strip: Strip, demo: boolean, t: RenderContext<Options, StripData>['t']): string[] {
+const INVERTED = L('colours inverted', 'colores invertidos', 'Farben invertiert', '颜色已反转', '顏色已反轉');
+
+/**
+ * The credit the licences ask for: where it comes from (with its number), who drew it, the licence,
+ * and that its colours were turned round when they were (CC BY-NC-SA asks to say what was changed).
+ * Shorter on a small tile; the change is said in every length.
+ */
+export function creditLines(strip: Strip, demo: boolean, t: RenderContext<Options, StripData>['t'], inverted = false): string[] {
   if (demo) return [t(L('Sample strip, drawn for Kiosko', 'Tira de ejemplo, dibujada para Kiosko', 'Beispielstrip, für Kiosko gezeichnet', '示例漫画，为 Kiosko 绘制', '示例漫畫，為 Kiosko 繪製'))];
   const c = COMICS[strip.comic];
   const where = strip.comic === 'xkcd' ? `xkcd.com/${strip.key}` : strip.link.replace(/^https?:\/\//, '').replace(/\/+$/, '');
-  return [`${where} · ${c.author} · ${c.licence}`, `${where} · ${c.licence}`, where];
+  const changed = inverted ? ` · ${t(INVERTED)}` : '';
+  return [`${where} · ${c.author} · ${c.licence}${changed}`, `${where} · ${c.licence}${changed}`, `${where}${changed}`];
 }
 
 /** How the picture is painted on this theme. */
@@ -194,6 +201,10 @@ function drawAltView(g: Graphics, ctx: RenderContext<Options, StripData>, data: 
   drawCredit(g, ctx, { x: box.x, y: box.y + box.h - Math.round(credit * 0.35), w: box.w, size: credit }, creditLines(data.strip, !!data.demo, ctx.t));
 }
 
+/** The strips decoded last, by folder, strip and size: a few, for the tiles on the screens. */
+const decoded = new Map<string, StripData>();
+const MAX_DECODED = 4;
+
 export const strip = defineWidget({
   id: 'strip',
   name: L('Comic strip', 'Tira cómica', 'Comicstrip', '漫画', '漫畫'),
@@ -215,11 +226,26 @@ export const strip = defineWidget({
   async fetch(ctx): Promise<StripData> {
     const deps = { cacheDir: ctx.cacheDir, now: ctx.now, signal: ctx.signal };
     const s = await chooseStrip(ctx.options.comic, ctx.options.pick, deps);
-    const buf = await picture(s, deps);
     // Decoded at the size it is shown at: a poster of a strip is not kept whole.
     const target = ctx.size ? { width: Math.round(ctx.size.width * ctx.size.zoom), height: Math.round(ctx.size.height * ctx.size.zoom) } : { width: 1600, height: 1000 };
-    const img = ctx.canvas.loadImageScaled ? await ctx.canvas.loadImageScaled(buf, { ...target, fit: 'contain' }) : await ctx.canvas.loadImage(buf);
-    return { strip: s, picture: img, w: img.width, h: img.height, gray: isGray(ctx.canvas, img) };
+    // The same strip at the same size as last time: the same data, so the tile isn't painted again for nothing.
+    const key = `${ctx.cacheDir}|${s.comic}|${s.key}|${s.img}|${target.width}x${target.height}`;
+    const had = decoded.get(key);
+    if (had && JSON.stringify(had.strip) === JSON.stringify(s)) return had;
+    const buf = await picture(s, deps);
+    let img: Image;
+    try {
+      img = ctx.canvas.loadImageScaled ? await ctx.canvas.loadImageScaled(buf, { ...target, fit: 'contain' }) : await ctx.canvas.loadImage(buf);
+    } catch (err) {
+      // A kept picture that doesn't decode (cut short, not a picture): gone, so it is downloaded again (after a wait).
+      forgetPicture(s, deps, err);
+      throw err;
+    }
+    const data: StripData = { strip: s, picture: img, w: img.width, h: img.height, gray: isGray(ctx.canvas, img) };
+    decoded.delete(key);
+    decoded.set(key, data);
+    for (const k of [...decoded.keys()].slice(0, Math.max(0, decoded.size - MAX_DECODED))) decoded.delete(k);
+    return data;
   },
   viewMs: 45_000,
   tap: ({ data, view }) => {
@@ -238,15 +264,15 @@ export const strip = defineWidget({
     }
     if (data.demo) {
       paintDemoStrip(g, l.picture, theme, ctx.t, (text, w, n, size) => kit.wrapLines(g, text, w, n, { size, family: theme.fonts.sans }));
-    } else if (data.picture) {
-      paintPicture(g, data.picture, l.picture, styleOf(theme, data, ctx.options.darkStyle), theme);
     }
+    const style = data.demo ? 'plain' : styleOf(theme, data, ctx.options.darkStyle);
+    if (!data.demo && data.picture) paintPicture(g, data.picture, l.picture, style, theme);
     if (l.side && data.strip.alt) {
       const { size, lines } = fitText(g, kit, data.strip.alt, l.side.w, l.side.h, theme.fonts.sans, Math.min(30, l.side.h / 3, (l.title?.size ?? 30) * 0.9));
       const top = l.below ? l.side.y : l.side.y + (l.side.h - lines.length * size * 1.25) / 2;
       lines.forEach((line, i) => kit.drawTracked(g, line, l.side!.x, top + size * (0.95 + i * 1.25), { size, family: theme.fonts.sans, color: theme.colors.inkDim }));
     }
-    drawCredit(g, ctx, l.credit, creditLines(data.strip, !!data.demo, ctx.t));
+    drawCredit(g, ctx, l.credit, creditLines(data.strip, !!data.demo, ctx.t, style === 'invert'));
   },
   demo: ({ locale }) => {
     const tr = (x: Parameters<typeof localizeDemo>[0]) => localizeDemo(x, locale);

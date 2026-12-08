@@ -21,7 +21,8 @@ test('the sample strip paints at its smallest and preferred sizes, with its cred
 test('a real strip always carries its credit: where it comes from, the author and the licence', async () => {
   const picture = await loadImage(PNG);
   const data = { strip: XKCD, picture, w: 740, h: 230, gray: true };
-  const wide = renderWidget(strip, { size: { w: 900, h: 300 }, data, options: opts });
+  // As drawn (on a dark theme it would be inverted, and the credit would say so: see below).
+  const wide = renderWidget(strip, { size: { w: 900, h: 300 }, data, options: { ...opts, darkStyle: 'original' } });
   assert.ok(wide.texts.includes('xkcd.com/3334 · Randall Munroe · CC BY-NC 2.5'), wide.texts.join(' | '));
   assert.ok(wide.texts.includes('Metacleaner'));
   const small = renderWidget(strip, { size: { w: 200, h: 90 }, data, options: opts });
@@ -87,4 +88,42 @@ test('the inverted strip stays inside the theme: its page becomes the card, its 
   const picture = await loadImage(bw.toBuffer('image/png'));
   const r = renderWidget(strip, { size: { w: 400, h: 220 }, theme: 'midnight', data: { strip: XKCD, picture, w: 40, h: 20, gray: true }, options: { ...opts, showTitle: false, showAlt: false } });
   assert.equal(r.outside, 0);
+});
+
+test('inverted on a dark theme, the credit says so (CC BY-NC-SA asks to say what was changed); as drawn, it doesn’t', async () => {
+  const picture = await loadImage(PNG);
+  const data = { strip: XKCD, picture, w: 740, h: 230, gray: true };
+  const dark = renderWidget(strip, { size: { w: 1200, h: 300 }, data, options: opts, theme: themeById('midnight') });
+  assert.equal(styleOf(themeById('midnight'), data, 'auto'), 'invert');
+  assert.ok(dark.texts.includes('xkcd.com/3334 · Randall Munroe · CC BY-NC 2.5 · colours inverted'), dark.texts.join(' | '));
+  const es = renderWidget(strip, { size: { w: 200, h: 90 }, data, options: opts, theme: themeById('midnight'), locale: 'es' });
+  assert.ok(es.texts.some((t) => t.includes('colores invertidos')), es.texts.join(' | '));
+  const original = renderWidget(strip, { size: { w: 1200, h: 300 }, data, options: { ...opts, darkStyle: 'original' }, theme: themeById('midnight') });
+  assert.ok(original.texts.includes('xkcd.com/3334 · Randall Munroe · CC BY-NC 2.5'), original.texts.join(' | '));
+});
+
+test('fetch: the same strip at the same size is the same data (no repaint for nothing); a kept picture that doesn’t decode is deleted', async () => {
+  const { sites, tempDir } = await import('./test-helpers.ts');
+  const { readdirSync, writeFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const dir = tempDir();
+  const f = sites();
+  const now = Date.parse('2026-12-07T20:00:00+01:00');
+  // The widget asks through the shared client: the fake sites stand in for the network.
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = f.fetch;
+  try {
+    const ctx = (at: number, width = 640, height = 240) => ({ cacheDir: dir, now: at, options: opts, size: { width, height, zoom: 1 }, canvas: { createCanvas, loadImage } }) as never;
+    const a = await strip.fetch!(ctx(now));
+    const b = await strip.fetch!(ctx(now + 30 * 60_000));
+    assert.equal(a, b, 'the very same data');
+    assert.deepEqual(f.asked.map((x) => x.url.host), ['xkcd.com', 'imgs.xkcd.com'], 'the fake sites, never the network; once each');
+    // Spoilt in the cache folder (cut short), with nothing decoded in memory for it: deleted, and an error.
+    const pic = readdirSync(dir).find((x) => x.startsWith('pic-'))!;
+    writeFileSync(join(dir, pic), 'not a png');
+    await assert.rejects(strip.fetch!(ctx(now, 320, 120)));
+    assert.ok(!readdirSync(dir).includes(pic), 'deleted, so it is downloaded again');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
