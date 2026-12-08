@@ -27,7 +27,7 @@ export default definePlugin({
   homepage: 'https://github.com/kiosko-lcd/kiosko-plugin-comics#readme',
   repository: 'https://github.com/kiosko-lcd/kiosko-plugin-comics',
   icon: 'smile',
-  sdk: '^0.2.0',
+  sdk: '^0.2.24',
   platforms: ['linux', 'darwin', 'win32'],
   languages: LANGUAGES,
   // Each comic's API or feed, and where its pictures are. Nothing else.
